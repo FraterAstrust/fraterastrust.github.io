@@ -18,6 +18,16 @@
      rule real Arabizi tools use: a single short vowel between
      consonants is a harakat and is unwritten; aa/ee/oo mark
      long vowels) for Arabic.
+   - Greek (added 2026-12-03): the standard Greek QWERTY-based
+     layout for the physical remap and the on-screen panel, in
+     two forms — monotonic (Modern Greek: tonos vowels as
+     single keys) and polytonic (Ancient Greek: breathing
+     marks and accents as combining marks, typed after the
+     letter). The panel's marks row is the precise route for
+     accents; the physical remap covers letters only.
+   - Latin (added 2026-12-03): Latin uses the Latin alphabet,
+     so Keyboard mode is the type field plus a macron row
+     (ā ē ī ō ū) — no remap, no transliteration.
 
    Two honest limits, shown in the UI where they apply:
    - The InScript punctuation row (z, comma, period) differs
@@ -116,6 +126,75 @@
         ["a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'"],
         ["z", "x", "c", "v", "b", "n", "m", ",", ".", "/"]
     ];
+
+    /* ---------- Greek layouts (monotonic + polytonic) ------------ */
+    /*
+     * Standard Greek QWERTY-based layout (the layout Windows and
+     * macOS install as "Greek"): q is the Greek question mark,
+     * w is final sigma, ; is the tonos (combining acute U+0301),
+     * ' is the diaeresis (combining U+0308). Shift gives capitals.
+     * Both Modern (monotonic) and Ancient (polytonic) Greek use
+     * these letters; the polytonic marks live in GRC_MARKS below
+     * and are typed AFTER the letter they mark.
+     */
+    var EL_MONO = {
+        "1": "1", "2": "2", "3": "3", "4": "4", "5": "5",
+        "6": "6", "7": "7", "8": "8", "9": "9", "0": "0",
+        "q": ";", "w": "ς", "e": "ε", "r": "ρ", "t": "τ",
+        "y": "υ", "u": "θ", "i": "ι", "o": "ο", "p": "π",
+        "[": "[", "]": "]",
+        "a": "α", "s": "σ", "d": "δ", "f": "φ", "g": "γ",
+        "h": "η", "j": "ξ", "k": "κ", "l": "λ", ";": "́", "'": "̈",
+        "z": "ζ", "x": "χ", "c": "ψ", "v": "ω", "b": "β", "n": "ν",
+        "m": "μ", ",": ",", ".": ".", "/": "/"
+    };
+    var EL_MONO_SHIFT = {
+        "1": "!", "2": "@", "3": "#", "4": "$", "5": "%",
+        "6": "^", "7": "&", "8": "*", "9": "(", "0": ")",
+        "q": ":", "w": "Σ", "e": "Ε", "r": "Ρ", "t": "Τ",
+        "y": "Υ", "u": "Θ", "i": "Ι", "o": "Ο", "p": "Π",
+        "[": "{", "]": "}",
+        "a": "Α", "s": "Σ", "d": "Δ", "f": "Φ", "g": "Γ",
+        "h": "Η", "j": "Ξ", "k": "Κ", "l": "Λ", ";": "̈", "'": "\"",
+        "z": "Ζ", "x": "Χ", "c": "Ψ", "v": "Ω", "b": "Β", "n": "Ν",
+        "m": "Μ", ",": "<", ".": ">", "/": "?"
+    };
+    /* Greek alphabet in traditional order (the Alphabet tab). */
+    var EL_ALPHA_ROWS = [
+        ["α", "β", "γ", "δ", "ε", "ζ", "η", "θ"],
+        ["ι", "κ", "λ", "μ", "ν", "ξ", "ο", "π"],
+        ["ρ", "σ", "τ", "υ", "φ", "χ", "ψ", "ω"],
+        ["ά", "έ", "ή", "ί", "ό", "ύ", "ώ", "ΐ", "ΰ"],
+        ["Α", "Β", "Γ", "Δ", "Ε", "Ζ", "Η", "Θ"],
+        ["Ι", "Κ", "Λ", "Μ", "Ν", "Ξ", "Ο", "Π"],
+        ["Ρ", "Σ", "Τ", "Υ", "Φ", "Χ", "Ψ", "Ω"]
+    ];
+    var GRC_ALPHA_ROWS = [
+        ["α", "β", "γ", "δ", "ε", "ζ", "η", "θ"],
+        ["ι", "κ", "λ", "μ", "ν", "ξ", "ο", "π"],
+        ["ρ", "σ", "τ", "υ", "φ", "χ", "ψ", "ω"],
+        ["Α", "Β", "Γ", "Δ", "Ε", "Ζ", "Η", "Θ"],
+        ["Ι", "Κ", "Λ", "Μ", "Ν", "Ξ", "Ο", "Π"],
+        ["Ρ", "Σ", "Τ", "Υ", "Φ", "Χ", "Ψ", "Ω"]
+    ];
+    /* Monotonic marks: tonos vowels as single precomposed keys. */
+    var EL_MARKS = [
+        ["ά", "alpha"], ["έ", "epsilon"], ["ή", "eta"], ["ί", "iota"],
+        ["ό", "omicron"], ["ύ", "upsilon"], ["ώ", "omega"],
+        ["ΐ", "iota +"], ["ΰ", "upsilon +"], ["ς", "final sigma"]
+    ];
+    /* Polytonic marks: combining marks, typed AFTER the letter.
+       Written as escapes — they are invisible on their own. */
+    var GRC_MARKS = [
+        ["\u0313", "smooth"], ["\u0314", "rough"], ["\u0301", "acute"],
+        ["\u0300", "grave"], ["\u0342", "circumflex"], ["\u0308", "diaeresis"],
+        ["\u0345", "iota sub."], ["ς", "final sigma"]
+    ];
+
+    /* ---------- Latin macron row ---------------------------------- */
+    /* Latin uses the Latin alphabet: the panel is the alphabet
+       plus this row of long vowels. No remap, no transliteration. */
+    var LA_MACRONS = ["ā", "ē", "ī", "ō", "ū", "Ā", "Ē", "Ī", "Ō", "Ū"];
 
     /* ---------- caret helpers ------------------------------------- */
 
@@ -388,9 +467,22 @@
      * layout. Ctrl/Cmd/Alt shortcuts always pass through, and so do
      * non-character keys (arrows, Backspace, Enter).
      */
+    /* Physical remap tables per language. Latin needs none — its
+       letters are already on the keys — so attachRemap is a no-op
+       for "la". Greek (both kinds) uses the standard Greek layout. */
+    var REMAP = {
+        ar: [AR101, AR101_SHIFT],
+        hi: [HI_INSCRIPT, HI_INSCRIPT_SHIFT],
+        el: [EL_MONO, EL_MONO_SHIFT],
+        grc: [EL_MONO, EL_MONO_SHIFT]
+    };
+
     function attachRemap(field, lang) {
-        var base = lang === "ar" ? AR101 : HI_INSCRIPT;
-        var shift = lang === "ar" ? AR101_SHIFT : HI_INSCRIPT_SHIFT;
+        if (lang === "la" || !REMAP[lang]) {
+            return { destroy: function () {} };
+        }
+        var base = REMAP[lang][0];
+        var shift = REMAP[lang][1];
         function onKeyDown(e) {
             if (e.ctrlKey || e.metaKey || e.altKey) return;
             if (!e.key || e.key.length !== 1) return;
@@ -442,13 +534,18 @@
         container.className = "kb-panel";
         container.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
 
-        var state = { shift: false, tab: lang === "hi" ? "inscript" : "ar101" };
+        var TAB_DEFS = {
+            hi: [["inscript", "InScript"], ["alpha", "Alphabet (वर्णमाला)"], ["phonetic", "Phonetic: type namaste"]],
+            ar: [["ar101", "Arabic 101"], ["phonetic", "Phonetic: type salam"]],
+            el: [["greek", "Greek keyboard"], ["alpha", "Alphabet (αλφάβητο)"]],
+            grc: [["greek", "Polytonic keyboard"], ["alpha", "Alphabet & marks"]],
+            la: [["latin", "Latin — macrons"]]
+        };
+        var tabDefs = TAB_DEFS[lang] || TAB_DEFS.ar;
+        var state = { shift: false, tab: tabDefs[0][0] };
 
         var tabs = doc.createElement("div");
         tabs.className = "kb-tabs";
-        var tabDefs = lang === "hi"
-            ? [["inscript", "InScript"], ["alpha", "Alphabet (वर्णमाला)"], ["phonetic", "Phonetic: type namaste"]]
-            : [["ar101", "Arabic 101"], ["phonetic", "Phonetic: type salam"]];
         var tabBtns = {};
         tabDefs.forEach(function (def) {
             var b = doc.createElement("button");
@@ -469,18 +566,22 @@
             tabs.appendChild(b);
         });
 
-        var remapLabel = doc.createElement("label");
-        remapLabel.className = "kb-remap";
-        var remapBox = doc.createElement("input");
-        remapBox.type = "checkbox";
-        remapLabel.appendChild(remapBox);
-        remapLabel.appendChild(doc.createTextNode(
-            lang === "hi" ? " Use my physical keyboard as InScript"
-                          : " Use my physical keyboard as Arabic 101"));
-        remapBox.addEventListener("change", function () {
-            if (opts.onRemap) opts.onRemap(remapBox.checked);
-        });
-        tabs.appendChild(remapLabel);
+        /* Latin needs no remap — its letters are already on the keys. */
+        if (lang !== "la") {
+            var remapLabel = doc.createElement("label");
+            remapLabel.className = "kb-remap";
+            var remapBox = doc.createElement("input");
+            remapBox.type = "checkbox";
+            remapLabel.appendChild(remapBox);
+            remapLabel.appendChild(doc.createTextNode(
+                lang === "hi" ? " Use my physical keyboard as InScript"
+                : lang === "ar" ? " Use my physical keyboard as Arabic 101"
+                : " Use my physical keyboard as Greek"));
+            remapBox.addEventListener("change", function () {
+                if (opts.onRemap) opts.onRemap(remapBox.checked);
+            });
+            tabs.appendChild(remapLabel);
+        }
         container.appendChild(tabs);
 
         var rowsEl = doc.createElement("div");
@@ -555,6 +656,11 @@
             return rows;
         }
 
+        function marksRow() {
+            var marks = lang === "el" ? EL_MARKS : GRC_MARKS;
+            return marks.map(function (m) { return makeKey(doc, m[1], m[0], field); });
+        }
+
         function renderRows() {
             rowsEl.innerHTML = "";
             if (state.tab === "phonetic") {
@@ -570,6 +676,27 @@
                 return;
             }
             note.textContent = "";
+            if (lang === "grc") note.textContent = "Polytonic Greek: type the letter first, then the breathing mark, then the accent — the marks combine with the letter that came before. The marks row below is the precise route.";
+            else if (lang === "el") note.textContent = "Monotonic Greek: the tonos vowels (ά έ ή ί ό ύ ώ) are single keys. Final sigma ς is its own key — σ never ends a word.";
+            if (lang === "la") {
+                note.textContent = "Latin uses the Latin alphabet — type normally, and tap a macron key for a long vowel (ā ē ī ō ū). Macrons mark vowel length; they are not separate letters.";
+                [["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+                 ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+                 ["z", "x", "c", "v", "b", "n", "m"]].forEach(function (rowChars) {
+                    addRow(rowChars.map(function (ch) { return makeKey(doc, "", ch, field); }));
+                });
+                addRow(LA_MACRONS.map(function (ch) { return makeKey(doc, "long vowel", ch, field); }));
+                addRow([backBtn(), spaceBtn()]);
+                return;
+            }
+            if ((lang === "el" || lang === "grc") && state.tab === "alpha") {
+                (lang === "el" ? EL_ALPHA_ROWS : GRC_ALPHA_ROWS).forEach(function (rowChars) {
+                    addRow(rowChars.map(function (ch) { return makeKey(doc, "", ch, field); }));
+                });
+                addRow(marksRow());
+                addRow([backBtn(), spaceBtn()]);
+                return;
+            }
             if (lang === "hi" && state.tab === "alpha") {
                 HI_ALPHA_ROWS.forEach(function (rowChars) {
                     var row = rowChars.map(function (ch) { return makeKey(doc, "", ch, field); });
@@ -580,8 +707,8 @@
                 addRow([backBtn()].concat(util));
                 return;
             }
-            var map = lang === "hi" ? HI_INSCRIPT : AR101;
-            var shiftMap = lang === "hi" ? HI_INSCRIPT_SHIFT : AR101_SHIFT;
+            var map = lang === "hi" ? HI_INSCRIPT : lang === "ar" ? AR101 : EL_MONO;
+            var shiftMap = lang === "hi" ? HI_INSCRIPT_SHIFT : lang === "ar" ? AR101_SHIFT : EL_MONO_SHIFT;
             var rows = layoutKeys(map, shiftMap);
             rows.forEach(function (row, idx) {
                 if (idx === 0) row.push(shiftBtn());
@@ -593,6 +720,8 @@
                     return makeKey(doc, m[1], m[0], field);
                 });
                 addRow(marks);
+            } else if (lang === "el" || lang === "grc") {
+                addRow(marksRow());
             } else {
                 var signs = ["्", "ं", "ँ", "ः", "़", "।", "क्ष", "त्र", "ज्ञ", "श्र"]
                     .map(function (ch) { return makeKey(doc, "", ch, field); });
@@ -616,6 +745,13 @@
         AR101_SHIFT: AR101_SHIFT,
         HI_ALPHA_ROWS: HI_ALPHA_ROWS,
         AR_MARKS: AR_MARKS,
+        EL_MONO: EL_MONO,
+        EL_MONO_SHIFT: EL_MONO_SHIFT,
+        EL_ALPHA_ROWS: EL_ALPHA_ROWS,
+        GRC_ALPHA_ROWS: GRC_ALPHA_ROWS,
+        EL_MARKS: EL_MARKS,
+        GRC_MARKS: GRC_MARKS,
+        LA_MACRONS: LA_MACRONS,
         insertAtCaret: insertAtCaret,
         deleteBeforeCaret: deleteBeforeCaret,
         itransConvert: itransConvert,

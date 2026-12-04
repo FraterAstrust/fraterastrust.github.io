@@ -712,6 +712,35 @@ a.nl:hover { color: #00ffae; }
 [dir="rtl"] { text-align: right; }
 
 /* ============================================================
+   GREEK + LATIN — ADDITIONS (2026-12-03)
+   Greek script text (Gentium Plus, which covers polytonic
+   Greek, with Noto Serif as fallback). The font files are
+   loaded per-page via the Google Fonts link in each lesson
+   page; this block only sets the classes. Latin uses the
+   Latin alphabet and needs no script class; .latin marks
+   Latin words set apart from the English text.
+   The existing .devanagari / .arabic classes are untouched.
+   ============================================================ */
+
+.greek {
+    font-family: 'Gentium Plus', 'Noto Serif', serif;
+    font-size: 1.35rem;
+    line-height: 1.9;
+    color: var(--text-bright);
+}
+.greek-large { font-size: 2rem; }
+.data-table td.grk {
+    font-family: 'Gentium Plus', 'Noto Serif', serif;
+    font-size: 1.25rem;
+    color: var(--text-bright);
+}
+.exercise-box .answer .greek { font-size: 1.1rem; }
+.latin {
+    font-style: italic;
+    color: var(--text-bright);
+}
+
+/* ============================================================
    PROGRESS TRACKING + LESSON DIRECTORY (2026-12-03)
    Progress lives in the learner's browser localStorage
    (key "libreth-languages-progress-v1"); no account system.

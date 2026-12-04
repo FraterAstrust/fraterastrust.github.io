@@ -401,6 +401,21 @@
         return m === "tap" ? "Tap words" : m === "type" ? "Type" : "Keyboard";
     }
 
+    /* BCP 47 tag for a text run: the target-language code, or the
+       transliteration tag for romanised answers. */
+    function textLang(lang, ctxLang) {
+        if (lang === "ar" || lang === "hi" || lang === "la" || lang === "el" || lang === "grc") return lang;
+        if (lang === "latn") {
+            if (ctxLang === "hindi") return "hi-Latn";
+            if (ctxLang === "arabic") return "ar-Latn";
+            if (ctxLang === "ancient-greek") return "grc-Latn";
+            if (ctxLang === "modern-greek") return "el-Latn";
+            if (ctxLang === "latin") return "la";
+            return "en";
+        }
+        return "en";
+    }
+
     /* ---------- production renderer ------------------------------- */
 
     function buildProduction(ctx, container, item, idx) {
@@ -449,7 +464,7 @@
         var tapPane = el("div", "ex-tap-pane");
         var bank = el("div", "ex-bank");
         bank.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-        bank.setAttribute("lang", lang === "ar" ? "ar" : lang === "hi" ? "hi" : "en");
+        bank.setAttribute("lang", textLang(lang, ctx.lang));
         var tray = el("div", "ex-tray");
         tray.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
         tray.setAttribute("aria-label", "Your sentence");
@@ -516,7 +531,7 @@
         input.setAttribute("autocapitalize", "off");
         input.setAttribute("spellcheck", "false");
         input.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-        input.setAttribute("lang", lang === "ar" ? "ar" : lang === "hi" ? "hi" : lang === "latn" ? "hi-Latn" : "en");
+        input.setAttribute("lang", textLang(lang, ctx.lang));
         input.setAttribute("aria-label", "Type your answer");
         input.placeholder = lang === "ar" ? "اكتب إجابتك هنا" : lang === "hi" ? "अपना उत्तर यहाँ लिखें" : "Type your answer here";
         input.addEventListener("keydown", function (e) {
@@ -708,7 +723,7 @@
             kbSlot.hidden = true;
             kbNote.hidden = true;
             if (m === "keyboard") {
-                if ((lang === "hi" || lang === "ar") && window.LibrethKB) {
+                if ((lang === "hi" || lang === "ar" || lang === "la" || lang === "el" || lang === "grc") && window.LibrethKB) {
                     kbSlot.hidden = false;
                     var kb = window.LibrethKB;
                     state.kb = kb.renderKeyboard(kbSlot, input, {
@@ -729,7 +744,11 @@
                     kbNote.textContent = lang === "en"
                         ? "Keyboard mode is for the target script — type this answer directly."
                         : lang === "latn"
-                            ? "Keyboard mode is for the Devanagari script — this answer is a transliteration, so type it directly."
+                            ? ctx.lang === "hindi"
+                                ? "Keyboard mode is for the Devanagari script — this answer is a transliteration, so type it directly."
+                                : ctx.lang === "arabic"
+                                    ? "Keyboard mode is for the Arabic script — this answer is a transliteration, so type it directly."
+                                    : "Keyboard mode is for the target script — this answer is a transliteration, so type it directly."
                             : "The on-screen keyboard did not load — type your answer directly.";
                 }
             }
@@ -1149,7 +1168,7 @@
         ta.rows = 3;
         ta.setAttribute("aria-label", "Write your answer");
         ta.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-        ta.setAttribute("lang", lang === "ar" ? "ar" : lang === "hi" ? "hi" : lang === "latn" ? "hi-Latn" : "en");
+        ta.setAttribute("lang", textLang(lang, ctx.lang));
         ta.placeholder = lang === "ar" ? "اكتب إجابتك هنا" : lang === "hi" ? "अपना उत्तर यहाँ लिखें" : "Write your answer here";
         var draftKey = ctx.id + ":" + idx;
         if (store.drafts[draftKey]) ta.value = store.drafts[draftKey];
